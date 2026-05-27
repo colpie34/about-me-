@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Vihaan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0c;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Segoe UI', Impact, Arial, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container for the falling items */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none; /* Allows clicking through the rain */
+            z-index: 1;
+        }
+
+        /* Individual falling item styling */
+        .heart {
+            position: absolute;
+            top: -60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fall linear forwards;
+            user-select: none;
+        }
+
+        /* Keyframe animation to make things fall down */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Upgraded Crazy Neon Intro Card */
+        .intro-card {
+            background: rgba(15, 15, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 35px 40px;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(255, 0, 123, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
+            z-index: 2; /* Sits over the rain */
+            max-width: 480px;
+            width: 90%;
+            text-align: left;
+            animation: neonPulse 4s infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            0% {
+                border: 2px solid rgba(255, 0, 123, 0.4);
+                box-shadow: 0 0 20px rgba(255, 0, 123, 0.2);
+            }
+            100% {
+                border: 2px solid rgba(0, 242, 254, 0.8);
+                box-shadow: 0 0 40px rgba(0, 242, 254, 0.4);
+            }
+        }
+
+        .intro-card h1 {
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe, #ff007b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .intro-card p {
+            font-size: 1.2rem;
+            margin: 16px 0;
+            line-height: 1.4;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .intro-card span.label {
+            font-weight: bold;
+            color: #00f2fe;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .intro-card span.value {
+            color: #fff;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* Secret Button styling locked to the left side */
+        .secret-btn {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            background: #111;
+            color: #ff3333;
+            border: 2px solid #ff3333;
+            padding: 15px 22px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.3);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .secret-btn:hover {
+            background: #ff3333;
+            color: #fff;
+            box-shadow: 0 0 35px rgba(255, 51, 51, 0.8);
+            transform: translateY(-50%) scale(1.1) rotate(-3deg);
+        }
+
+        /* Mobile adaptation for the secret button */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 80px;
+                overflow-y: auto;
+            }
+            .secret-btn {
+                position: static;
+                transform: none;
+                margin-bottom: 30px;
+                width: 90%;
+                max-width: 480px;
+                text-align: center;
+            }
+            .secret-btn:hover {
+                transform: scale(1.03);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="secret-btn" onclick="openSecretInfo()">⚠️ Secret Info</button>
+
+    <div class="intro-card">
+        <h1>ABOUT ME (VIHAAN)</h1>
+        <p><span class="label">name:</span> <span class="value">vihaan</span></p>
+        <p><span class="label">fav animal:</span> <span class="value">White Pegion</span></p>
+        <p><span class="label">fav food:</span> <span class="value">oXEYGEN AND AIR</span></p>
+        <p><span class="label">hobbie:</span> <span class="value">anything usless</span></p>
+        <p><span class="label">fav song:</span> <span class="value">honey pie</span></p>
+        <p><span class="label">fav gas:</span> <span class="value">carbon dioxide</span></p>
+    </div>
+
+    <div class="hearts"></div>
+
+    <script>
+        // Secret button click handler (Rickroll link)
+        function openSecretInfo() {
+            window.open(
+                "https://www.youtube.com/watch?v=QDia3e12czc",
+                "_blank"
+            );
+        }
+
+        const heartsContainer = document.querySelector(".hearts");
+
+        // Array containing text emojis and HTML img tags
+        const items = [
+            "😭", // Sobbing emoji
+            "🐷", // Pig emoji
+            '<img src="image_225c92.png" alt="mogus" style="width: 100%; height: 100%; object-fit: contain;">', 
+            '<img src="image_2259e0.png" alt="pig man" style="width: 100%; height: 100%; object-fit: contain;">' 
+        ];
+
+        // Random raining items
+        function createRain() {
+            const item = document.createElement("div");
+            item.classList.add("heart");
+
+            // Grab a random item from the array
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+            // Random horizontal positioning across the screen width
+            item.style.left = Math.random() * 100 + "vw";
+
+            // Mid-small sizing: sets dimensions appropriately for images and emojis
+            const midSmallSize = Math.random() * 20 + 25; // Size ranges between 25px and 45px
+            item.style.width = midSmallSize + "px";
+            item.style.height = midSmallSize + "px";
+            item.style.fontSize = midSmallSize + "px";
+
+            // Random animation duration (speed) between 3 and 7 seconds
+            const duration = Math.random() * 4 + 3;
+            item.style.animationDuration = duration + "s";
+
+            // Append to the container
+            heartsContainer.appendChild(item);
+
+            // Clean up the element after it finishes falling to prevent performance drops
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+
+        // Spawn a new item every 150ms
+        setInterval(createRain, 150);
+    </script>
+</body>
+</html>
